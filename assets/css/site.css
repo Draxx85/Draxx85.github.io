@@ -1,0 +1,349 @@
+/* ==========================================================================
+   oliverdraxplunkett.com: site stylesheet
+   Direction: "Dark fantasy grimoire". Near-black page with a candlelit
+   vignette, bone-white text, crimson ornament, old-style serif headings,
+   illuminated drop caps, Roman-numeral project list.
+   System fonts only (Palatino / Book Antiqua / Georgia). No JavaScript.
+   ========================================================================== */
+
+:root {
+  --bg: #0c0a0a;
+  --bg-2: #110d0c;
+  --surface: #151110;
+  --surface-2: #1d1715;
+  --line: #3b2c27;
+  --line-soft: #2a201d;
+  --text: #e8e0d0;        /* bone */
+  --muted: #b2a797;
+  --accent: #a8323a;     /* ornament, button fill (with bone text: 5.5:1) */
+  --accent-deep: #6e1c22;
+  --link: #e8857f;        /* links on the dark page: ~7:1 */
+  --gold: #c9a467;        /* small ornament text */
+  --on-accent: #e8e0d0;   /* text on accent buttons */
+  --glow: rgb(201 120 60 / 0.10);   /* warm light at top of page */
+  --vignette: rgb(0 0 0 / 0.55);    /* darkened page edges */
+  --placeholder: #ffd23f;
+
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "Iowan Old Style", Georgia, serif;
+  --font-body: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, Cambria, serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 64ch;
+  --wrap: 70rem;
+  color-scheme: dark;
+}
+
+/* ---- Base ---------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 1.125rem/1.7 var(--font-body);
+  background:
+    radial-gradient(ellipse 55rem 35rem at 50% -5%, var(--glow), transparent 70%),
+    radial-gradient(ellipse at 50% 40%, transparent 40%, var(--vignette) 100%),
+    var(--bg);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+img, video { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.6rem, 8vw, 5rem); letter-spacing: 0.12em; text-transform: uppercase; }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2rem); }
+h3 { font-size: 1.45rem; letter-spacing: 0.02em; }
+p, ul, ol { margin: 0 0 1em; }
+ul { padding-left: 1.3em; }
+li + li { margin-top: 0.35em; }
+ul li::marker { content: "✦  "; color: var(--accent); font-size: 0.8em; }
+
+code, pre, kbd { font-family: var(--font-mono); font-size: 0.85em; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -3rem; z-index: 10;
+  background: var(--accent); color: var(--on-accent); padding: 0.5rem 0.9rem;
+}
+.skip-link:focus { top: 1rem; }
+
+.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+
+/* ---- Ornaments -------------------------------------------------------------- */
+
+.ornament {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  color: var(--accent); font-size: 1rem; letter-spacing: 0.6em; margin: 0 0 1.25rem;
+}
+.ornament.rule::before, .ornament.rule::after {
+  content: ""; height: 1px; width: min(7rem, 22vw);
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+.ornament.rule::after { background: linear-gradient(90deg, var(--line), transparent); }
+
+/* Framed panel: double rule with crimson lozenges at two corners. */
+.panel {
+  position: relative; background: linear-gradient(var(--surface), var(--bg-2));
+  border: 1px solid var(--line); outline: 1px solid var(--line-soft); outline-offset: 5px;
+  margin: 6px;
+}
+.panel::before, .panel::after {
+  content: ""; position: absolute; width: 9px; height: 9px; background: var(--accent);
+  transform: rotate(45deg); pointer-events: none;
+}
+.panel::before { top: -11px; left: -11px; }
+.panel::after { bottom: -11px; right: -11px; }
+
+/* ---- Header / footer -------------------------------------------------- */
+
+.site-header { border-bottom: 1px solid var(--line-soft); }
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.5rem 1.5rem; flex-wrap: wrap; padding-block: 1rem;
+}
+.brand {
+  font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text); text-decoration: none;
+}
+.brand::before { content: "❖ "; color: var(--accent); letter-spacing: 0; }
+.site-nav ul { display: flex; gap: 0.25rem 1.5rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.site-nav li + li { margin-top: 0; }
+.site-nav li::marker { content: none; }
+.site-nav a {
+  font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; padding: 0.3rem 0;
+}
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--text); }
+.site-nav a[aria-current] { border-bottom: 1px solid var(--accent); }
+
+.site-footer {
+  margin-top: 6rem; padding-block: 2.5rem 3rem; color: var(--muted); font-size: 0.95rem; text-align: center;
+}
+.site-footer .wrap { display: grid; gap: 0.75rem; justify-items: center; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; }
+.site-footer li + li { margin-top: 0; }
+.site-footer li::marker { content: none; }
+.site-footer p { margin: 0; font-family: var(--font-display); letter-spacing: 0.12em; font-size: 0.85rem; text-transform: uppercase; }
+
+/* ---- Section headings: centred small caps between rules -------------- */
+
+section { margin-top: 5.5rem; }
+
+.section-head {
+  display: flex; align-items: center; justify-content: center; gap: 1rem; text-align: center;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem); letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--text); margin: 0 0 2rem;
+}
+.section-head::before, .section-head::after {
+  content: "❖"; color: var(--accent); font-size: 0.75em; letter-spacing: 0;
+}
+.prose .section-head { justify-content: flex-start; }
+.prose .section-head::before { display: none; }
+.prose .section-head::after {
+  content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent);
+}
+
+.kicker {
+  font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold); margin: 0 0 0.5rem;
+}
+
+/* ---- Hero --------------------------------------------------------------- */
+
+.hero { padding-block: clamp(3.5rem, 10vw, 7rem) clamp(1.5rem, 4vw, 3rem); text-align: center; }
+.hero h1 { margin-bottom: 0.25em; text-shadow: 0 0 30px color-mix(in srgb, var(--gold) 25%, transparent); }
+.hero-role {
+  font-family: var(--font-display); font-style: italic; font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+  color: var(--gold); margin: 0 0 1.5rem; letter-spacing: 0.03em;
+}
+.hero-intro { font-size: 1.2rem; max-width: var(--measure); margin-inline: auto; text-align: left; }
+.hero-meta { font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 1.5rem 0 2rem; }
+
+/* Illuminated drop cap */
+.drop::first-letter {
+  float: left; font-family: var(--font-display); font-size: 4.1em; line-height: 0.8;
+  padding: 0.08em 0.12em 0 0; margin-right: 0.08em; color: var(--accent);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* ---- Buttons ---------------------------------------------------------- */
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
+.button {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 0.7rem 1.4rem; color: var(--text); text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface);
+  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--line-soft);
+}
+.button:hover { border-color: var(--accent); }
+.button.primary {
+  background: linear-gradient(var(--accent), var(--accent-deep)); border-color: color-mix(in srgb, var(--accent) 75%, #fff); color: var(--on-accent);
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.25), 0 0 24px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.button.primary:hover { filter: brightness(1.12); }
+
+/* ---- Status ----------------------------------------------------------- */
+
+.status { padding: 1.25rem 1.5rem; max-width: 44rem; margin-inline: auto; text-align: center; }
+.status p { margin: 0; font-size: 1.15rem; font-style: italic; }
+.status .k { display: block; font-family: var(--font-display); font-style: normal; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+
+/* ---- Featured project ------------------------------------------------------- */
+
+.feature { display: grid; gap: 2rem; align-items: center; padding: clamp(1.1rem, 3vw, 2rem); }
+@media (min-width: 54rem) { .feature { grid-template-columns: 1.2fr 1fr; } }
+.feature h3 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); }
+.feature h3 a { color: var(--text); text-decoration: none; }
+.feature h3 a:hover { color: var(--link); }
+.feature p { color: var(--muted); }
+.more { font-family: var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.9rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; list-style: none; padding: 0; margin: 0 0 1.25rem; }
+.tags li { margin: 0; font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.tags li::marker { content: none; }
+.tags li + li::before { content: "·"; margin-right: 0.9rem; color: var(--accent); }
+
+/* ---- Roman-numeral chapter list ------------------------------------------ */
+
+.select { list-style: none; padding: 0; margin: 0 auto; max-width: 56rem; counter-reset: lvl; }
+.select li { margin: 0; counter-increment: lvl; border-bottom: 1px solid var(--line-soft); }
+.select li::marker { content: none; }
+.select-item {
+  display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.1rem 1rem; align-items: baseline;
+  padding: 1.1rem 1rem 1.1rem 0.5rem; color: var(--text); text-decoration: none;
+}
+a.select-item:hover, a.select-item:focus-visible {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 80%); outline: none;
+}
+.select-item::before {
+  content: counter(lvl, upper-roman); grid-row: span 2; text-align: right;
+  font-family: var(--font-display); font-size: 1.05rem; color: var(--accent); letter-spacing: 0.05em;
+}
+.select-title { font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.2; }
+a.select-item:hover .select-title, a.select-item:focus-visible .select-title { color: var(--link); }
+.select-sub { color: var(--muted); font-size: 0.98rem; grid-column: 2; }
+.select-year { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.12em; color: var(--gold); grid-column: 2; }
+@media (min-width: 46rem) {
+  .select-item { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
+  .select-year { grid-column: 3; grid-row: 1; text-align: right; }
+}
+.select[start="2"] { counter-reset: lvl 1; }
+
+/* ---- Project details panel ------------------------------------------------ */
+
+.panel-title {
+  font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.25em; text-transform: uppercase;
+  text-align: center; margin: 0; padding: 0.9rem 1rem 0.7rem; color: var(--gold);
+  border-bottom: 1px solid var(--line-soft);
+}
+.props { display: grid; grid-template-columns: max-content 1fr; margin: 0; font-size: 0.98rem; padding: 0.4rem 0; }
+.props dt, .props dd { margin: 0; padding: 0.5rem 1rem; }
+.props dt { font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-top: 0.7rem; }
+.props dd + dt, .props dd + dt + dd { border-top: 1px solid var(--line-soft); }
+.props .note { color: var(--muted); font-style: italic; }
+
+/* ---- Project page --------------------------------------------------------- */
+
+.project-head { padding-block: clamp(2.5rem, 7vw, 4.5rem) 0; text-align: center; }
+.breadcrumb { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1.25rem; color: var(--muted); }
+.breadcrumb a { color: var(--muted); }
+.project-head h1 { font-size: clamp(2rem, 5.5vw, 3.6rem); letter-spacing: 0.06em; max-width: 22ch; margin-inline: auto; text-shadow: 0 0 30px color-mix(in srgb, var(--gold) 20%, transparent); }
+.project-head .lede { font-size: 1.2rem; font-style: italic; max-width: var(--measure); margin-inline: auto; color: var(--muted); }
+
+.project-layout { display: grid; gap: 3rem; margin-top: 3.5rem; }
+@media (min-width: 62rem) {
+  .project-layout { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
+  .project-layout aside { position: sticky; top: 1.5rem; }
+}
+.prose { max-width: var(--measure); }
+.prose section { margin-top: 4rem; }
+.prose section:first-child { margin-top: 0; }
+.prose h3 { margin-top: 2rem; }
+.prose .section-head + h3 { margin-top: 0; }
+.prose .placeholder + p { margin-top: 1rem; }
+
+figure { margin: 0; }
+figcaption { font-size: 0.95rem; font-style: italic; color: var(--muted); margin-top: 0.75rem; text-align: center; }
+.lead-media { margin-top: 2.5rem; }
+.media-frame { aspect-ratio: 16 / 9; width: 100%; background: var(--bg-2); overflow: hidden; }
+.media-frame video, .media-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+pre.code { background: var(--bg-2); border: 1px solid var(--line); padding: 1rem 1.1rem; overflow-x: auto; line-height: 1.5; font-size: 0.85rem; }
+
+/* ---- Placeholders: deliberately loud so none ship by accident ----------- */
+
+.placeholder {
+  border: 2px dashed var(--placeholder); color: var(--placeholder);
+  padding: 1rem 1.1rem; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5; font-style: normal;
+}
+.placeholder strong { display: block; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+.media-frame.placeholder { display: grid; place-content: center; text-align: center; padding: 1.5rem; }
+mark.ph { background: transparent; color: var(--placeholder); border-bottom: 1px dashed var(--placeholder); font-family: var(--font-mono); font-size: 0.85em; font-style: normal; letter-spacing: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, .site-nav a, .select-item, .select-title { transition: background 0.2s, border-color 0.2s, color 0.2s, filter 0.2s; }
+}
+.centered { text-align: center; margin-inline: auto; }
+
+/* ---- Page heads (About, Earlier work) ------------------------------------ */
+
+.page-head { padding-block: clamp(2.5rem, 7vw, 4.5rem) 0; text-align: center; }
+.page-head h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); text-shadow: 0 0 30px color-mix(in srgb, var(--gold) 20%, transparent); }
+.page-head .lede { font-size: 1.2rem; font-style: italic; max-width: var(--measure); margin-inline: auto; color: var(--muted); }
+.page-head .actions { margin-top: 1.5rem; }
+
+.narrow { max-width: 50rem; margin-inline: auto; }
+
+/* ---- Experience timeline ------------------------------------------------- */
+
+.timeline { list-style: none; margin: 0; padding: 0 0 0 1.75rem; border-left: 1px solid var(--line); }
+.timeline > li { position: relative; margin: 0 0 2.5rem; }
+.timeline > li::marker { content: none; }
+.timeline > li::before {
+  content: ""; position: absolute; left: calc(-1.75rem - 5px); top: 0.55rem;
+  width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg);
+}
+.timeline h3 { font-size: 1.35rem; margin-bottom: 0.15em; }
+.timeline h3 .role { color: var(--muted); font-style: italic; text-transform: none; letter-spacing: 0; }
+.timeline .when {
+  font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gold); margin: 0 0 0.6rem;
+}
+.timeline ul { margin-bottom: 0; }
+.timeline .projects { color: var(--muted); font-style: italic; margin-bottom: 0.5rem; }
+
+/* ---- Skills grid --------------------------------------------------------- */
+
+.skills { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.skills .panel { padding: 1.25rem 1.4rem; }
+.skills h3 { font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+.skills ul { list-style: none; padding: 0; margin: 0; }
+.skills li::marker { content: none; }
+.skills li + li { margin-top: 0.25rem; }
+.skills li::before { content: "✦"; color: var(--accent); font-size: 0.7em; margin-right: 0.6em; vertical-align: 0.15em; }
+.skills .sub { color: var(--muted); font-style: italic; }
+
+/* ---- Earlier work entries --------------------------------------------- */
+
+.entries { display: grid; gap: 4rem; margin-top: 4rem; }
+.entry { display: grid; gap: 2rem; padding: clamp(1.1rem, 3vw, 2rem); scroll-margin-top: 1.5rem; }
+@media (min-width: 54rem) { .entry { grid-template-columns: 1fr 1.15fr; align-items: start; } }
+.entry h2 { font-size: clamp(1.5rem, 3.2vw, 2rem); }
+.entry .numeral { display: block; font-size: 0.9rem; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 0.4rem; }
+.entry .facts { color: var(--muted); font-size: 0.98rem; }
+.entry .facts strong { font-family: var(--font-display); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-right: 0.4em; }
+.entry ul:last-child { margin-bottom: 0; }
+
+/* ---- 404 ----------------------------------------------------------------- */
+
+.lost { text-align: center; padding-block: clamp(4rem, 14vw, 9rem); }
+.lost .numeral { font-family: var(--font-display); font-size: clamp(4rem, 14vw, 8rem); color: var(--accent); line-height: 1; margin: 0 0 1rem; text-shadow: 0 0 30px color-mix(in srgb, var(--accent) 40%, transparent); }
+.sub { color: var(--muted); font-style: italic; }

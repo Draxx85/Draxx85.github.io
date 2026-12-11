@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eleven Table Tennis &amp; Eleven Pickleball Pro · Oliver Plunkett</title>
+  <meta name="description" content="How Oliver Plunkett built the MVVM UI framework, data binding and Unity editor tooling behind Eleven Table Tennis and Eleven Pickleball Pro at For Fun Labs.">
+  <meta name="theme-color" content="#0c0a0a">
+  <link rel="canonical" href="https://oliverdraxplunkett.com/projects/eleven/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Oliver Plunkett</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#work" aria-current="true">Work</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/cv/Oliver-Plunkett-CV.pdf">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="project-head">
+      <p class="breadcrumb"><a href="/#work">Work</a> · Chapter I</p>
+      <h1>Eleven Table Tennis &amp; Eleven Pickleball Pro</h1>
+      <p class="ornament rule" aria-hidden="true">❖</p>
+      <p class="lede">
+        Five years as one of the core developers on two VR sports games at For Fun Labs.
+        I built the UI framework both games run on, and worked on nearly every other system
+        apart from the physics engine.
+      </p>
+    </div>
+
+    <figure class="lead-media">
+      <!--
+        TODO(oliver): swap the placeholder for the real clip, e.g.
+        <div class="media-frame">
+          <video controls preload="none" poster="/assets/img/eleven/poster.jpg" playsinline>
+            <source src="/assets/video/eleven/ui-reel.mp4" type="video/mp4">
+            <track kind="captions" src="/assets/video/eleven/ui-reel.en.vtt" srclang="en" label="English" default>
+          </video>
+        </div>
+        Any clip with speech or meaningful audio needs a captions file (.vtt).
+        Keep clips short and compressed (aim for under ~8 MB each) so the page stays fast.
+      -->
+      <div class="media-frame placeholder" role="img" aria-label="Placeholder for Eleven UI video">
+        <strong>PLACEHOLDER · VIDEO</strong>
+        UI reel from Eleven Table Tennis / Eleven Pickleball Pro (menus, HUD, in-headset)
+      </div>
+      <figcaption><mark class="ph">[Caption: what the clip shows]</mark></figcaption>
+    </figure>
+
+    <div class="project-layout">
+      <div class="prose">
+        <section aria-labelledby="built-heading">
+          <h2 class="section-head" id="built-heading">What I built</h2>
+          <ul>
+            <li>The entire UI framework for both games, from scratch, on an MVVM architecture with
+              data binding and editor integration that made designers' work frictionless.
+              Performant on Meta Quest and Steam Frame.</li>
+            <li>Contributions across nearly every system in the codebase except the physics engine.</li>
+            <li>A suite of Unity tools that improved productivity and team workflows.</li>
+            <li>Close collaboration with the game's designer to realise his vision across every part of the games.</li>
+            <li>Code standards across disciplines, and mentoring colleagues in our patterns and style.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="ui-heading">
+          <h2 class="section-head" id="ui-heading">The UI framework</h2>
+          <h3>Why build one</h3>
+          <div class="placeholder">
+            <strong>PLACEHOLDER · CONTEXT</strong>
+            What existed before (if anything), what the games needed from UI in VR, and why a
+            custom framework beat the alternatives. 2–3 sentences.
+          </div>
+
+          <h3>Architecture: MVVM and data binding</h3>
+          <p>
+            The framework follows Model–View–ViewModel: game state lives in models, view models
+            expose exactly what a screen needs, and views bind to view models rather than reaching
+            into game code. That separation is what let screens be built and changed without
+            touching gameplay systems.
+          </p>
+          <div class="placeholder">
+            <strong>PLACEHOLDER · DETAIL</strong>
+            How bindings are declared and resolved, how change notification works, how lists /
+            collections are handled, and one design decision you're proud of (with the trade-off).
+            A small diagram would work well here.
+          </div>
+
+          <h3>Performance on standalone VR</h3>
+          <div class="placeholder">
+            <strong>PLACEHOLDER · DETAIL</strong>
+            What it took to keep UI cheap on Meta Quest and Steam Frame (allocations, batching,
+            update strategy, world-space canvases…). Only include numbers you can stand behind.
+          </div>
+        </section>
+
+        <section aria-labelledby="designers-heading">
+          <h2 class="section-head" id="designers-heading">How designers used it</h2>
+          <p>
+            The framework was integrated into the Unity editor so that designers could build and
+            iterate on UI themselves.
+          </p>
+          <div class="placeholder">
+            <strong>PLACEHOLDER · WORKFLOW</strong>
+            Walk through one real task end to end, e.g. "a designer adds a new stat to the
+            post-match screen": what they did in the editor, and what they no longer had to ask an
+            engineer for. A screenshot or GIF of the inspector would be ideal.
+          </div>
+        </section>
+
+        <section aria-labelledby="tools-heading">
+          <h2 class="section-head" id="tools-heading">Unity tools</h2>
+          <div class="placeholder">
+            <strong>PLACEHOLDER · LIST</strong>
+            2–4 of the tools in the suite: what each did and who used it.
+          </div>
+        </section>
+
+        <section aria-labelledby="gameplay-heading">
+          <h2 class="section-head" id="gameplay-heading">Beyond UI: gameplay and other systems</h2>
+          <p>
+            Outside the UI I worked across nearly every system in the codebase except the physics
+            engine, working closely with the designer on how the games played and felt.
+          </p>
+          <div class="placeholder">
+            <strong>PLACEHOLDER · GAMEPLAY</strong>
+            Name 2–3 specific gameplay or game-side systems you built or owned. This section matters
+            most for gameplay roles, so it's worth being concrete.
+          </div>
+        </section>
+
+        <section aria-labelledby="code-heading">
+          <h2 class="section-head" id="code-heading">Code excerpt</h2>
+          <div class="placeholder">
+            <strong>PLACEHOLDER · CODE</strong>
+            A short (20–40 line), cleared-to-share excerpt, e.g. a binding or view-model base class,
+            with one sentence on what to notice. Goes in a &lt;pre class="code"&gt; block.
+          </div>
+          <p>Fuller samples are <a href="mailto:oliverdraxplunkett@gmail.com?subject=Code%20samples">available on request</a>.</p>
+        </section>
+      </div>
+
+      <aside class="panel" aria-labelledby="details-heading">
+        <h2 class="panel-title" id="details-heading">Project details</h2>
+        <dl class="props">
+          <dt>Studio</dt><dd>For Fun Labs</dd>
+          <dt>Role</dt><dd>Senior Software Engineer</dd>
+          <dt>Dates</dt><dd>Jul 2021 – Nov 2026</dd>
+          <dt>Location</dt><dd>Remote</dd>
+          <dt>Table Tennis</dt><dd>Meta Quest, Steam Frame <span class="note">(PS5 version cancelled)</span></dd>
+          <dt>Pickleball Pro</dt><dd>Meta Quest</dd>
+          <dt>Engine</dt><dd>Unity</dd>
+          <dt>Language</dt><dd>C#</dd>
+          <dt>Links</dt><dd><mark class="ph">[store / trailer links]</mark></dd>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Oliver Plunkett · Guildford, UK</p>
+      <ul>
+        <li><a href="mailto:oliverdraxplunkett@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/oliverdraxplunkett/">LinkedIn</a></li>
+        <li><a href="/cv/Oliver-Plunkett-CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
