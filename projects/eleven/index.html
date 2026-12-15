@@ -3,12 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eleven Table Tennis &amp; Eleven Pickleball Pro · Oliver Plunkett</title>
-  <meta name="description" content="How Oliver Plunkett built the MVVM UI framework, data binding and Unity editor tooling behind Eleven Table Tennis and Eleven Pickleball Pro at For Fun Labs.">
+  <title>Eleven Table Tennis &amp; Eleven Pickleball · Oliver Plunkett</title>
+  <meta name="description" content="How Oliver Plunkett built the MVVM UI framework, data binding and Unity editor tooling behind Eleven Table Tennis and Eleven Pickleball at For Fun Labs.">
   <meta name="theme-color" content="#0c0a0a">
   <link rel="canonical" href="https://oliverdraxplunkett.com/projects/eleven/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oliver Plunkett">
+  <meta property="og:title" content="Eleven Table Tennis &amp; Eleven Pickleball · Oliver Plunkett">
+  <meta property="og:description" content="How Oliver Plunkett built the MVVM UI framework, data binding and Unity editor tooling behind Eleven Table Tennis and Eleven Pickleball at For Fun Labs.">
+  <meta property="og:url" content="https://oliverdraxplunkett.com/projects/eleven/">
+  <meta property="og:image" content="https://oliverdraxplunkett.com/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Oliver Plunkett, Senior Game Programmer: UI architecture and gameplay systems">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,7 +28,7 @@
       <a class="brand" href="/">Oliver Plunkett</a>
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="/#work" aria-current="true">Work</a></li>
+          <li><a href="/work/" aria-current="true">Work</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/cv/Oliver-Plunkett-CV.pdf">CV</a></li>
         </ul>
@@ -28,8 +38,8 @@
 
   <main id="main" class="wrap">
     <div class="project-head">
-      <p class="breadcrumb"><a href="/#work">Work</a> · Chapter I</p>
-      <h1>Eleven Table Tennis &amp; Eleven Pickleball Pro</h1>
+      <p class="breadcrumb"><a href="/work/">Work</a> · Eleven</p>
+      <h1>Eleven Table Tennis &amp; Eleven Pickleball</h1>
       <p class="ornament rule" aria-hidden="true">❖</p>
       <p class="lede">
         Five years as one of the core developers on two VR sports games at For Fun Labs.
@@ -40,7 +50,7 @@
 
     <figure class="lead-media">
       <!--
-        TODO(oliver): swap the placeholder for the real clip, e.g.
+        TODO(oliver): swap this screenshot for a UI reel when you have one, e.g.
         <div class="media-frame">
           <video controls preload="none" poster="/assets/img/eleven/poster.jpg" playsinline>
             <source src="/assets/video/eleven/ui-reel.mp4" type="video/mp4">
@@ -50,11 +60,17 @@
         Any clip with speech or meaningful audio needs a captions file (.vtt).
         Keep clips short and compressed (aim for under ~8 MB each) so the page stays fast.
       -->
-      <div class="media-frame placeholder" role="img" aria-label="Placeholder for Eleven UI video">
-        <strong>PLACEHOLDER · VIDEO</strong>
-        UI reel from Eleven Table Tennis / Eleven Pickleball Pro (menus, HUD, in-headset)
+      <div class="media-pair">
+        <div class="media-frame">
+          <img src="/assets/img/eleven/title-park.webp" width="1159" height="651"
+               alt="The Eleven VR Table Tennis logo over a table on a wooden pavilion in a city park, with blossom trees and skyscrapers behind">
+        </div>
+        <div class="media-frame">
+          <img src="/assets/img/eleven/pickleball-title.jpg" width="596" height="335"
+               alt="The Eleven VR Pickleball logo above a black paddle and a yellow pickleball resting on a blue outdoor court">
+        </div>
       </div>
-      <figcaption><mark class="ph">[Caption: what the clip shows]</mark></figcaption>
+      <figcaption>Title art for the two games: Eleven Table Tennis and Eleven Pickleball.</figcaption>
     </figure>
 
     <div class="project-layout">
@@ -66,6 +82,8 @@
               data binding and editor integration that made designers' work frictionless.
               Performant on Meta Quest and Steam Frame.</li>
             <li>Contributions across nearly every system in the codebase except the physics engine.</li>
+            <li>The UI and flow for every training minigame in Eleven Pickleball, on a shared
+              minigame layer I built for all of them.</li>
             <li>A suite of Unity tools that improved productivity and team workflows.</li>
             <li>Close collaboration with the game's designer to realise his vision across every part of the games.</li>
             <li>Code standards across disciplines, and mentoring colleagues in our patterns and style.</li>
@@ -74,12 +92,26 @@
 
         <section aria-labelledby="ui-heading">
           <h2 class="section-head" id="ui-heading">The UI framework</h2>
+          <figure>
+            <div class="media-frame natural">
+              <img src="/assets/img/eleven/main-menu.webp" width="985" height="605" loading="lazy"
+                   alt="Eleven Table Tennis main menu in VR: floating panels around the table, with a player profile card and paddle, table, ball and history buttons on the left, Single Player, Online and Training mode cards in the centre, a friends and lobby list with a Join Ranked Queue button on the right, and a navigation bar along the bottom">
+            </div>
+            <figcaption>The main menu: profile, game modes, friends and lobby, all as panels in the room around the player.</figcaption>
+          </figure>
           <h3>Why build one</h3>
-          <div class="placeholder">
-            <strong>PLACEHOLDER · CONTEXT</strong>
-            What existed before (if anything), what the games needed from UI in VR, and why a
-            custom framework beat the alternatives. 2–3 sentences.
-          </div>
+          <p>
+            Eleven's menus aren't flat screens. They're panels placed around the player in the
+            room, fed by live data from matchmaking, profiles, the store and settings, and they have
+            to hold frame rate on a standalone headset. The look and flow of those screens changed
+            often, including a full visual redesign late in the game's life, so the UI needed to be
+            rebuilt and restyled without rewiring gameplay code each time. A framework built around
+            data binding made that possible.
+          </p>
+          <p>
+            I started it in July 2021, in my first weeks at For Fun Labs, from a mock-up of the new
+            menu. It went on to run every screen in both games.
+          </p>
 
           <h3>Architecture: MVVM and data binding</h3>
           <p>
@@ -88,64 +120,158 @@
             into game code. That separation is what let screens be built and changed without
             touching gameplay systems.
           </p>
-          <div class="placeholder">
-            <strong>PLACEHOLDER · DETAIL</strong>
-            How bindings are declared and resolved, how change notification works, how lists /
-            collections are handled, and one design decision you're proud of (with the trade-off).
-            A small diagram would work well here.
-          </div>
+          <ul>
+            <li><strong>Data providers</strong> own a screen's data as plain model fields. The
+              framework finds those fields by reflection the first time it sees a provider type,
+              then caches the result, so there's no registration boilerplate.</li>
+            <li><strong>Models nest</strong>, and every value has a path, such as a profile's stats,
+              then the third entry, then its name. A binder on a UI component stores only that path
+              and resolves it when the screen mounts.</li>
+            <li><strong>Change notification</strong> runs from the model outwards. A model raises an
+              event when it changes, the event bubbles up to its provider, and only the binders
+              showing that model react.</li>
+            <li><strong>Lists</strong> bind to array models. Rows use relative paths that are
+              rebased onto their row's index, so one row prefab serves every entry, and nested
+              sub-panels work the same way.</li>
+          </ul>
+          <p>
+            The decision I'm proudest of is binding by path instead of by direct reference. It
+            means anyone can wire a component to any piece of data in the inspector, and a screen
+            prefab never holds a reference into game code. The trade-off is that a renamed field
+            breaks a binding at runtime rather than at compile time, so the inspector picks paths
+            from a dropdown of what actually exists, and a broken binding logs the exact object in
+            the scene that failed.
+          </p>
 
           <h3>Performance on standalone VR</h3>
-          <div class="placeholder">
-            <strong>PLACEHOLDER · DETAIL</strong>
-            What it took to keep UI cheap on Meta Quest and Steam Frame (allocations, batching,
-            update strategy, world-space canvases…). Only include numbers you can stand behind.
-          </div>
+          <ul>
+            <li><strong>No per-frame garbage:</strong> reflection results are cached per type, event
+              handlers are created once and reused, and navigation reuses its working buffers
+              rather than allocating new ones.</li>
+            <li><strong>Batched updates:</strong> when a list's data changes, it's only marked dirty,
+              and it rebuilds once at the end of the frame, however many changes arrived.</li>
+            <li><strong>Pooled, virtualised lists:</strong> long lists such as match history,
+              leaderboards, lobbies and store items keep a small pool of rows and rebind them as
+              you scroll, instead of creating one object per entry.</li>
+            <li><strong>New scrollers:</strong> in the final year I replaced the paged scrolling with
+              a new family of vertical, horizontal and grid scrollers. They scroll seamlessly
+              through pooled rows, keep the selected row stable while the list moves, and support
+              drag, wheel and controller input.</li>
+          </ul>
         </section>
 
         <section aria-labelledby="designers-heading">
           <h2 class="section-head" id="designers-heading">How designers used it</h2>
           <p>
             The framework was integrated into the Unity editor so that designers could build and
-            iterate on UI themselves.
+            iterate on UI themselves. Adding a new screen, for example, looked like this:
           </p>
-          <div class="placeholder">
-            <strong>PLACEHOLDER · WORKFLOW</strong>
-            Walk through one real task end to end, e.g. "a designer adds a new stat to the
-            post-match screen": what they did in the editor, and what they no longer had to ask an
-            engineer for. A screenshot or GIF of the inspector would be ideal.
-          </div>
+          <ol>
+            <li>Build the screen as a prefab from the standard components, styled through shared
+              styles rather than one-off colours and fonts.</li>
+            <li>Drop binders onto the text, images, toggles and lists, and pick each one's data from
+              a dropdown of the paths the screen's provider exposes.</li>
+            <li>Add the screen to the <strong>panel flow graph</strong>, and point buttons at its
+              route.</li>
+            <li>Use localisation keys for the text, previewing and applying each translated value
+              right in the inspector.</li>
+          </ol>
+          <p>
+            If the data already existed, none of that needed an engineer.
+          </p>
+          <h3>Panel flow graph</h3>
+          <p>
+            In 2026 I built a visual editor for the whole menu's navigation. Each node is a screen
+            state in a router, and routers can nest inside each other and be grouped. The graph
+            shows every connection at a glance and highlights the live route across all the nested
+            routers while the game is running. It can also hide routes, and clean up nodes nothing
+            refers to any more. It gives the whole team one place to see and change how players move
+            between screens.
+          </p>
         </section>
 
         <section aria-labelledby="tools-heading">
           <h2 class="section-head" id="tools-heading">Unity tools</h2>
-          <div class="placeholder">
-            <strong>PLACEHOLDER · LIST</strong>
-            2–4 of the tools in the suite: what each did and who used it.
-          </div>
+          <h3>Data Registry</h3>
+          <p>
+            A resource management system that centralised ScriptableObject management across the
+            whole application lifecycle. Each router and piece of UI data gets an ID declared once
+            in code. The registry reads those IDs and creates a matching slot for each one in the
+            inspector, so adding data is a case of dropping the asset into its slot. At runtime,
+            everything lives in a serialised dictionary keyed by hashed integer IDs, so screens and
+            routers throughout the game fetch their data from that single source quickly, with no
+            scene references.
+          </p>
+          <h3>Action Registry</h3>
+          <p>
+            A central registry for UI events, and one of the first pieces of the framework I built.
+            Components trigger named actions with an optional payload, and anything can listen for
+            an action by name, so the button that fires an action and the code that handles it
+            never reference each other. Buttons are set up in the inspector to fire actions, and
+            data actions can target a model directly, for example setting a value, with parent
+            models notified when their children resolve an action. Designers could wire up a lot of
+            behaviour without new code.
+          </p>
+          <h3>Selection History</h3>
+          <p>
+            A small editor window that records what you select in the project and the inspector,
+            most recent first, with scene objects as an option. Prefabs, scenes and resources stay
+            in a tidy list, with favourites pinned at the top as bookmarks. Each entry can be
+            reselected, moved or removed, or opened in its own locked inspector, so you can compare
+            two assets side by side without losing your place. It made a large project much faster
+            to navigate.
+          </p>
         </section>
 
         <section aria-labelledby="gameplay-heading">
-          <h2 class="section-head" id="gameplay-heading">Beyond UI: gameplay and other systems</h2>
+          <h2 class="section-head" id="gameplay-heading">Game features</h2>
           <p>
-            Outside the UI I worked across nearly every system in the codebase except the physics
-            engine, working closely with the designer on how the games played and felt.
+            On top of the framework I built many of the features players spend their time in, from
+            training drills and matches to the store and first-time setup, working closely with
+            the designer on each one.
           </p>
-          <div class="placeholder">
-            <strong>PLACEHOLDER · GAMEPLAY</strong>
-            Name 2–3 specific gameplay or game-side systems you built or owned. This section matters
-            most for gameplay roles, so it's worth being concrete.
-          </div>
-        </section>
-
-        <section aria-labelledby="code-heading">
-          <h2 class="section-head" id="code-heading">Code excerpt</h2>
-          <div class="placeholder">
-            <strong>PLACEHOLDER · CODE</strong>
-            A short (20–40 line), cleared-to-share excerpt, e.g. a binding or view-model base class,
-            with one sentence on what to notice. Goes in a &lt;pre class="code"&gt; block.
-          </div>
-          <p>Fuller samples are <a href="mailto:oliverdraxplunkett@gmail.com?subject=Code%20samples">available on request</a>.</p>
+          <figure>
+            <div class="media-frame">
+              <img src="/assets/img/eleven/stadium-match.webp" width="1440" height="810" loading="lazy"
+                   alt="An online Eleven Table Tennis match in a dark stadium: two cartoon avatars face each other across a black table with blue edges, and a floating scoreboard shows 0–2 with the ping and a note explaining why the last point was lost">
+            </div>
+            <figcaption>An online match in the stadium, with the in-world scoreboard explaining the last point.</figcaption>
+          </figure>
+          <h3>Pickleball training minigames</h3>
+          <p>
+            I built the UI and flow for every training drill in Eleven Pickleball: Dink, Slam,
+            Return, Drop, Reaction, Serve Practice and Wall. I started with Dink, then generalised
+            it into a shared minigame layer that every mode runs on:
+          </p>
+          <ul>
+            <li>One HUD for score, lives, shots, hits, accuracy and streaks, with retry and
+              game-over states.</li>
+            <li>Prompts for out-of-bounds shots and kitchen violations, a ball-launcher countdown,
+              and scores that pop up where each shot lands.</li>
+            <li>Live speed and height readouts for the score evaluator.</li>
+            <li>A training menu with an info page for each drill, plus menus such as the wall-angle
+              picker.</li>
+          </ul>
+          <h3>Match flow</h3>
+          <p>
+            In Eleven Pickleball I moved single-player match logic out of the UI and into its own match
+            layer, then did the same for multiplayer. The screens became views over the match
+            rather than the place it was run from.
+          </p>
+          <h3>Store and achievements across platforms</h3>
+          <p>
+            For Eleven Table Tennis I built the store service: one interface over Meta Quest, Pico
+            and Steam, with a server-driven catalogue of paddles, environments and coin packs. I
+            also built the in-game store screens and purchase flows. I built the achievements system
+            the same way: one set of achievements, working on both Meta Quest and PlayStation 5.
+            Neither platform's achievements made it into a release, but the system was complete.
+          </p>
+          <h3>First-time setup</h3>
+          <p>
+            New players go through a guided setup that I built: language, country and name, paddle
+            setup, then placing the table and the floor in their real room so the game lines up
+            with their space.
+          </p>
         </section>
       </div>
 
@@ -157,10 +283,15 @@
           <dt>Dates</dt><dd>Jul 2021 – Nov 2026</dd>
           <dt>Location</dt><dd>Remote</dd>
           <dt>Table Tennis</dt><dd>Meta Quest, Steam Frame <span class="note">(PS5 version cancelled)</span></dd>
-          <dt>Pickleball Pro</dt><dd>Meta Quest</dd>
+          <dt>Pickleball</dt><dd>Meta Quest</dd>
           <dt>Engine</dt><dd>Unity</dd>
           <dt>Language</dt><dd>C#</dd>
-          <dt>Links</dt><dd><mark class="ph">[store / trailer links]</mark></dd>
+          <dt>Table Tennis links</dt><dd>
+            <a href="https://www.meta.com/experiences/eleven-table-tennis/1995434190525828/">Meta Quest store</a><br>
+            <a href="https://www.youtube.com/watch?v=l7-z0yPUWdA">Mixed-reality trailer</a></dd>
+          <dt>Pickleball links</dt><dd>
+            <a href="https://www.meta.com/experiences/eleven-pickleball/9971213886254209/">Meta Quest store</a><br>
+            <a href="https://www.youtube.com/watch?v=kIwBiJRjg5E">Trailer</a></dd>
         </dl>
       </aside>
     </div>
