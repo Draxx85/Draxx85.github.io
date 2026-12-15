@@ -215,6 +215,7 @@ section { margin-top: 5.5rem; }
 
 .list-head { max-width: 56rem; margin: 2.5rem auto 0.4rem; font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); padding-left: 1rem; }
 .list-head:first-of-type { margin-top: 0; }
+.feature + .list-head { margin-top: 3rem; }
 
 .select { list-style: none; padding: 0; margin: 0 auto; max-width: 56rem; }
 .select li { margin: 0; border-bottom: 1px solid var(--line-soft); }
